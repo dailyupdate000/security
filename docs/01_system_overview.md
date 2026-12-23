@@ -46,6 +46,11 @@ a fibre modem / ONT, 光猫). Its limits are stated openly:
   shows the second one as a "repeat".
 - The home line must send caller ID (主叫号码显示), and the mobile must not
   forward the call to voicemail when it is rejected.
+- In a mains power cut it works only if the line itself still works. An old
+  copper line is powered from the exchange and keeps working. A fibre modem
+  (光猫) needs mains power, so its phone port goes dead in a power cut and the
+  device cannot call, even though its own battery is fine. Put the fibre
+  modem on a small UPS (see [03_user_guide.md](03_user_guide.md) §3.1).
 
 ## 1.3 The chain of events
 

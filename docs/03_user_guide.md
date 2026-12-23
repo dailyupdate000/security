@@ -10,6 +10,7 @@
 | The home line sends caller ID (主叫号码显示) | The app recognises the device by the home number; hidden numbers never reach the app | Call your mobile from the home phone: the mobile must show the home number |
 | The mobile does not forward rejected/busy calls to voicemail | Otherwise every alert becomes an answered (charged) call | Ask your operator or switch off "call forwarding when busy" (遇忙转移) |
 | Your operator does not charge unanswered calls | The device's calls are rejected before anyone answers | Ask your operator |
+| The phone line still works in a mains power cut | A fibre modem (光猫) needs mains power. In a power cut its phone port goes dead and the device cannot call, although its own battery is fine. An old copper line is powered from the exchange and keeps working | Switch off the mains to the fibre modem (or unplug its power) and lift a normal phone. No dial tone: put the modem on a small UPS (a 12 V mini-UPS for routers is enough; check the modem's power plug voltage) |
 | The mobile runs Android 10 or newer | The call-screening role exists since Android 10 | Settings > About phone |
 
 ## 3.2 Installing the device

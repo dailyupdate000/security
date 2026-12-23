@@ -19,6 +19,7 @@ during bring-up ([07_bring_up_and_testing.md](07_bring_up_and_testing.md)).
 | 5 | **DTMF send level.** About -10 dBV high tone was calculated from the DAC, op-amp and the transformer data. | The transformer loss and the line impedance are estimates | Measure across the line with a 600 Ω load, or simply check that the exchange accepts the digits. Trim `LG_DTMF_AMPL` |
 | 6 | **Carrier charges and voicemail.** A rejected call is normally free. If the mobile is switched off, the network may divert the call to voicemail, which answers and may charge. | Depends on your carrier | The device hangs up when it hears a voice. Check your bill after the first tests |
 | 7 | **Line voltage rules in your country.** The ring detector and the line protection follow ETSI and typical CN values | Many countries differ | Read [04_telephone_interface.md](04_telephone_interface.md) §4.6 |
+| 27 | **Mains power cut on a fibre line.** The device runs on its own battery, but a fibre modem (光猫) needs mains power. Without a UPS on the modem, the device cannot send alerts during a power cut | Depends on how your line is delivered | Test as in [03_user_guide.md](03_user_guide.md) §3.1: switch off the modem's power and listen for a dial tone |
 
 ## 10.2 MCU and power
 
