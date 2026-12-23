@@ -1,0 +1,94 @@
+ref,qty,part,value_or_type,datasheet_in_docs,why_en,why_zh,est_price_cny_each
+U1,1,MCU,"STM32F429VIT6 (LQFP-100) on the LineGuard PCB (hardware/pcb); or any F429 core board with SWD + 32.768 kHz crystal (remove its power LED, bypass its 5 V LDO)",STM32F429_datasheet.pdf,"main controller (the project requirement)","主控制器（项目要求）",35-60
+U2,1,LDO,HT7333-A (SOT-89),HT73xx_LDO_datasheet.pdf,"3.3 V rail; 3.5 uA quiescent, 250 mA","3.3 V 电源；静态电流 3.5 uA，250 mA",0.3
+U3,1,boost module,MT3608 module set to 24 V,MT3608_datasheet.pdf,"feeds the house phone in setup mode only","只在设置模式下给电话机供电",1.5
+U4,1,charger module,TP4056 + DW01A + FS8205 module (USB),TP4056_datasheet.pdf; DW01x_DW01A_datasheet.pdf,"charges the cell over a USB cable; over-discharge protection","通过 USB 线给电池充电；过放保护",1.5
+U5,1,op-amp,MCP6002 (SOIC-8),MCP6002_datasheet.pdf,"U5A: DAC buffer (DAC needs >= 5 k load); U5B: line receive amplifier","U5A：DAC 缓冲（DAC 负载需 ≥ 5 k）；U5B：线路接收放大",0.8
+U6,1,optocoupler,PC817,PC817_datasheet.pdf,"line idle sense (isolated)","线路空闲检测（隔离）",0.1
+U7,1,optocoupler,PC817,PC817_datasheet.pdf,"loop current sense: notices a house phone being lifted during our call","环路电流检测：通话中发现家里电话被拿起",0.1
+U8,1,optocoupler,PC814 (AC input),PC814_datasheet.pdf,"ring detector (isolated, no DC from the line)","振铃检测（隔离，不从线路取直流）",0.3
+U9,1,PIR sensor,AM312 (2.7-3.3 V),AM312_PIR_datasheet.pdf,"wakes the device on motion; 15 uA","检测到运动时唤醒设备；15 uA",3
+CAM1,1,analog camera,"any CCTV / FPV camera with composite video (CVBS, yellow RCA ""AV"") output, PAL or NTSC, 12 V (or 5-12 V) supply, set to CVBS (not AHD/TVI/CVI)",-,"confirms the moving thing is a person; the cheapest kind of camera","确认移动的是人；最便宜的一类摄像头",20-40
+U11,1,boost module,MT3608 module set to 12 V,MT3608_datasheet.pdf,"camera supply, only while the camera looks","摄像头电源，只在拍摄时打开",2
+K1,1,relay,"HK19F 3 VDC 0.15 W (60 ohm) DPDT, both poles in parallel",HK19F_relay_spec.pdf,"hook switch (connects the holding circuit). HK19F, not HK4100F: its coil pins are 7.62 mm from the contacts (3 mm line clearance)","摘挂机开关（接入保持电路）。用 HK19F 而不是 HK4100F：线圈脚距触点 7.62 mm（满足 3 mm 线路间距）",1.5
+K2,1,relay,"HK19F 3 VDC 0.15 W (60 ohm) DPDT, both poles in parallel",HK19F_relay_spec.pdf,"connects the line-idle sense for 60 ms (HK19F for the 3 mm line clearance, as K1)","接通线路空闲检测 60 ms（与 K1 相同，用 HK19F 满足 3 mm 线路间距）",2.5
+K3,1,relay,HK19F 3 VDC 0.15 W (60 ohm) DPDT,HK19F_relay_spec.pdf,"setup mode: house phone -> device (normally closed = phone on the line)","设置模式：电话机 → 设备（常闭 = 电话机接在线路上）",1.5
+T1,1,line transformer,600:600 ohm (Triad TY-305P or any 600:600 telecom part),TY-305P_line_transformer.pdf,"audio to/from the line with 1500 VAC isolation","与线路之间传送音频，1500 VAC 隔离",3
+F1-F2,2,PTC fuse,Littelfuse TRF250-120 (250 V fault rating),TRF250-120_PTC_spec.pdf,"limits fault current from the line","限制线路故障电流",0.5
+D1,1,TVS thyristor,P3100SB (SIDACtor),P3100SB_SIDACtor_datasheet.pdf,"clamps lightning / power-cross surges","钳位雷击和电源搭接浪涌",0.6
+BR1-BR2,2,bridge rectifier,MB6S (600 V),MB6S_datasheet.pdf,"makes the circuits independent of line polarity","使电路与线路极性无关",0.1
+Q1,1,P-MOSFET,AO3401A,AO3401A_datasheet.pdf,"PERIPH_3V3 switch (op-amp + video clamp bias)","PERIPH_3V3 开关（运放 + 视频钳位偏置）",0.1
+Q2-Q4,3,N-MOSFET,AO3400A,AO3400A_datasheet.pdf,"relay coil drivers K1-K3","继电器线圈驱动 K1-K3",0.1
+Q5,1,P-MOSFET,AO3401A,AO3401A_datasheet.pdf,"boost input switch (from VBAT)","升压输入开关（来自电池）",0.1
+Q6,1,N-MOSFET,AO3400A,AO3400A_datasheet.pdf,"IR LED switch","红外灯开关",0.1
+Q7,1,NPN 300 V,MJE340 (TO-126),MJE340_datasheet.pdf,"electronic holding circuit (gyrator)","电子保持电路（模拟电感）",0.5
+Q8,1,N-MOSFET,AO3400A,AO3400A_datasheet.pdf,"level shift for Q5 gate (VBAT can exceed 3.3 V)","Q5 栅极电平转换（电池电压可能超过 3.3 V）",0.1
+Q9,1,P-MOSFET,AO3401A,AO3401A_datasheet.pdf,"12 V boost input switch (from VBAT)","12 V 升压输入开关（来自电池）",0.1
+Q10,1,N-MOSFET,AO3400A,AO3400A_datasheet.pdf,"level shift for Q9 gate (gate = PB14)","Q9 栅极电平转换（栅极接 PB14）",0.1
+D10-D12,3,diode,1N4148,1N4148_datasheet.pdf,"relay flyback","继电器续流",0.02
+D20-D22,3,Schottky,BAT54,BAT54_datasheet.pdf,"diode OR into WKUP (PA0)","二极管或进入 WKUP（PA0）",0.05
+D23-D24,2,zener,BZX55C12,BZX55_datasheet.pdf,"ring detector threshold (back to back)","振铃检测门限（背靠背）",0.03
+D25,1,zener,BZX55C27,BZX55_datasheet.pdf,"line idle threshold ~30 V","线路空闲门限约 30 V",0.03
+D31,1,Schottky,BAT54,BAT54_datasheet.pdf,"video sync-tip clamp (holds the sync tips at ~0.4 V)","视频同步头钳位（把同步头固定在约 0.4 V）",0.05
+D26-D27,2,IR LED,TSHG6200 850 nm (or any 850 nm 5 mm),TSHG6200_IR_LED_datasheet.pdf,"night light for the camera (only while it looks)","摄像头夜间补光（只在拍摄时亮）",0.5
+D30,1,LED,3 mm red,-,status,状态,0.05
+C20,1,film capacitor,0.47 uF 400 V,-,"ring detector coupling (blocks DC)","振铃检测耦合（隔直）",0.5
+C21,1,electrolytic,4.7 uF 50 V,-,"gyrator time constant","模拟电感时间常数",0.1
+C22,1,film capacitor,1 uF 250 V,-,"AC coupling to T1 (blocks line DC)","T1 交流耦合（隔断线路直流）",0.5
+C23-C26,4,ceramic,1 uF 50 V,-,"audio coupling","音频耦合",0.05
+C30,1,ceramic,100 nF,-,"battery sense hold capacitor (ADC source > 50 k)","电池检测保持电容（ADC 源阻抗 > 50 k）",0.02
+C31,1,ceramic,100 nF,-,"arm switch wake pulse","布防开关唤醒脉冲",0.02
+C40,1,ceramic,470 nF X7R,-,video coupling (clamp capacitor),视频耦合（钳位电容）,0.02
+C41,1,ceramic,1 uF,-,clamp bias decoupling,钳位偏置去耦,0.02
+C42-C43,2,ceramic,560 pF C0G,-,"video low-pass, 2 sections (removes most of the colour subcarrier)","视频低通，两节（滤掉大部分彩色副载波）",0.02
+C1-C2,2,ceramic,10 uF 10 V,-,LDO in/out,LDO 输入/输出,0.05
+R20,1,resistor,22 k 1/2 W,-,ring detector,振铃检测,0.02
+R21,1,resistor,100 k,-,"line sense current ~0.19 mA, only for 60 ms","线路检测电流约 0.19 mA，仅 60 ms",0.01
+R30-R32,3,resistor,100 k,-,pull-downs,下拉,0.01
+R33-R34,2,resistor,2.2 M,-,battery divider (1 uA),电池分压（1 uA）,0.01
+R35-R39,5,resistor,100 k,-,MOSFET gate pulls (off in Standby),MOS 栅极上下拉（待机时关断）,0.01
+R40,1,resistor,100 k,-,Q5 gate pull-up to VBAT,Q5 栅极上拉到电池,0.01
+R41,1,resistor,100 k,-,ring output pull-down,振铃输出下拉,0.01
+R42,1,resistor,220 k,-,line idle pull-up,线路空闲上拉,0.01
+R43,1,resistor,680,-,U7 LED series,U7 发光管串联,0.01
+R44,1,resistor,100,-,U7 emitter (loop current to ADC),U7 发射极（环路电流到 ADC）,0.01
+R47-R48,2,resistor,100 k,-,gyrator divider,模拟电感分压,0.01
+R49,1,resistor,1 k,-,Q7 base,Q7 基极,0.01
+R52,1,resistor,100 1/2 W,-,"gyrator emitter: sets the DC line current","模拟电感发射极：决定直流线路电流",0.03
+R53-R54,2,resistor,10 k,-,1.65 V audio bias,1.65 V 音频偏置,0.01
+R55,1,resistor,300,-,TX feed into T1 (sets DTMF level),发送馈入 T1（决定 DTMF 电平）,0.01
+R56,1,resistor,10 k,-,RX input from T1,来自 T1 的接收输入,0.01
+R57,1,resistor,39 k,-,RX feedback (gain ~4),接收反馈（增益约 4）,0.01
+R58,1,resistor,1 k,-,beeps to the handset in setup,设置模式下给话筒的提示音,0.01
+R59,1,resistor,22 k,-,RX input from the local loop,来自本地环路的接收输入,0.01
+R62,1,resistor,390 1 W,-,"24 V local feed for the house phone; about 0.65 W with the handset lifted (40 mA), so 1 W","给电话机的 24 V 本地馈电；摘机时约 0.65 W（40 mA），所以用 1 W",0.1
+R63-R64,2,resistor,100 k / 10 k,-,local loop voltage divider,本地环路电压分压,0.01
+R65,1,resistor,1 M,-,PIR rail bleed (disarmed = 0 V),PIR 电源泄放（撤防 = 0 V）,0.01
+R66,1,resistor,100 k,-,arm pulse discharge,布防脉冲放电,0.01
+R67-R68,2,resistor,33,-,IR LED current (~60 mA each),红外灯电流（每个约 60 mA）,0.01
+R70,1,resistor,75 1 %,-,video termination (the camera expects 75 ohm),视频终端电阻（摄像头要求 75 欧负载）,0.01
+R71-R72,2,resistor,10 k / 2.2 k,-,clamp bias divider (~0.6 V from PERIPH_3V3),钳位偏置分压（由 PERIPH_3V3 得到约 0.6 V）,0.01
+R73,1,resistor,220 k,-,clamp leak (lets the clamp follow the signal),钳位泄放（让钳位跟随信号）,0.01
+R74-R75,2,resistor,330,-,video low-pass (with C42-C43),视频低通（与 C42-C43 组成）,0.01
+R76-R77,2,resistor,100 k,-,"Q9 gate pull-up to VBAT, Q10 gate pull-down (camera off in Standby)","Q9 栅极上拉到电池，Q10 栅极下拉（待机时摄像头关断）",0.01
+S1,1,push button,6 x 6 mm,-,SETUP key,设置键,0.1
+S2,1,slide switch,SPDT,-,"arm switch (hide it inside the case)","布防开关（藏在外壳里面）",0.2
+J1-J2,2,RJ11 socket,6P2C or 6P4C,-,LINE (wall) and PHONE (house phone),LINE（墙上插座）和 PHONE（电话机）,0.5
+J3,1,battery holder,18650,-,battery,电池,1
+J4,1,RCA socket,yellow RCA (phono) panel socket,-,VIDEO IN from the camera,摄像头的视频输入,0.5
+J6,1,DC socket,5.5 x 2.1 mm,-,12 V OUT to the camera,给摄像头的 12 V 输出,0.3
+J5,1,pin header,1 x 6,-,"debug: GND TX SWDIO SWCLK NRST 3V3","调试：GND TX SWDIO SWCLK NRST 3V3",0.1
+BT1,1,Li-ion cell,18650 (e.g. Samsung INR18650-35E),Samsung_INR18650-35E_spec.pdf,"own battery (project requirement)","自带电池（项目要求）",12-20
+-,1,cable,RJ11 telephone cable x2,-,wall -> device -> phone,墙 → 设备 → 电话机,2
+C32,1,ceramic,100 nF,-,MCP6002 supply decoupling,MCP6002 电源去耦,0.02
+C50,1,ceramic,100 nF,-,NRST filter (DS9405),NRST 滤波（DS9405）,0.02
+C51-C52,2,ceramic,2.2 uF X7R (ESR < 2 ohm),STM32F429_datasheet.pdf,"VCAP_1 / VCAP_2 (DS9405 Table 19, p97)","VCAP_1 / VCAP_2（DS9405 表 19，p97）",0.05
+C53,1,ceramic,1 uF,STM32F429_datasheet.pdf,"VDDA / VREF+ decoupling (DS9405 Figure 22, p92)","VDDA / VREF+ 去耦（DS9405 图 22，p92）",0.03
+C54,1,ceramic,100 nF,STM32F429_datasheet.pdf,VDDA / VREF+ decoupling,VDDA / VREF+ 去耦,0.02
+C55,1,ceramic,4.7 uF,STM32F429_datasheet.pdf,"VDD bulk capacitor (DS9405 Figure 22)","VDD 大电容（DS9405 图 22）",0.05
+C70-C75,6,ceramic,100 nF,STM32F429_datasheet.pdf,"one per VDD pin (LQFP-100 pins 11, 19, 28, 50, 75, 100)","每个 VDD 脚一个（LQFP-100 第 11、19、28、50、75、100 脚）",0.02
+C62-C63,2,ceramic,6.8 pF C0G,-,"load capacitors for Y1 (CL 6 pF crystal, about 3 pF board and pin capacitance)","Y1 的负载电容（CL 6 pF 晶振，引脚和板子约 3 pF）",0.02
+Y1,1,crystal,"32.768 kHz, CL 6 pF, 3.2 x 1.5 mm (e.g. Abracon ABS07)",STM32F429_datasheet.pdf,"LSE for the RTC; ST measured its typical values with an ABS07, CL 6 pF (DS9405 p106); Gm_crit_max 0.56 uA/V (p121)","RTC 用的 LSE；ST 用 ABS07（CL 6 pF）测得典型值（DS9405 p106）；Gm_crit_max 0.56 uA/V（p121）",0.6
+R80,1,resistor,10 k,-,BOOT0 pull-down (boot from flash),BOOT0 下拉（从闪存启动）,0.01
+H1-H4,4,mounting hole,M3,-,PCB mounting,电路板安装,0
+-,1,PCB + case,"PCB 170 x 120 mm, 2 layers (hardware/pcb), or perfboard",-,-,-,15-40

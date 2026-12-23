@@ -1,0 +1,7 @@
+# Build output / 构建输出
+build/
+android/build/
+# Local debug signing key, made by android/build_offline.ps1 / 本地调试签名密钥
+android/debug.keystore
+# One-time download kit (large) / 一次性下载的离线包（体积大）
+offline_kit/

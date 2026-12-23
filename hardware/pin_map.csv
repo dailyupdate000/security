@@ -1,0 +1,26 @@
+pin,direction,net,function_en,function_zh,standby_level_held_by
+PA0,in,WKUP,"Wake-up: PIR | SETUP key | arm pulse, diode OR (D20-D22)","唤醒：PIR / 设置键 / 布防脉冲，二极管或（D20-D22）","R30 100k pull-down"
+PA1,analog,AUDIO_RX,"ADC1_IN1 line audio in, U5B output biased at 1.65 V","ADC1_IN1 线路音频输入，U5B 输出，偏置 1.65 V",-
+PA3,analog,LOOP_I,"ADC2_IN3 loop current (U7 emitter, R44 100 ohm)","ADC2_IN3 环路电流（U7 发射极，R44 100 欧）",-
+PA5,analog,AUDIO_TX,"DAC_OUT2 audio out to U5A (load >= 5k)","DAC_OUT2 音频输出到 U5A（负载 ≥ 5k）",-
+PA6,an,VIDEO_IN,"ADC1_IN6: camera composite video after the clamp and the 2-stage RC filter (R74/C42, R75/C43)","ADC1_IN6：经钳位和两级 RC 滤波（R74/C42、R75/C43）后的摄像头复合视频",-
+PA9,AF7,DBG_TX,"USART1_TX debug 115200 8N1","USART1_TX 调试串口 115200 8N1",-
+PA13,AF0,SWDIO,SWD debug,SWD 调试,-
+PA14,AF0,SWCLK,SWD debug,SWD 调试,-
+PB12,out,PERIPH_EN#,"low = Q1 on: op-amp + video clamp bias powered","低 = Q1 导通：运放和视频钳位偏置上电","R31 100k pull-up (off)"
+PB13,out,IR_EN,"high = Q6 on: IR LEDs","高 = Q6 导通：红外灯","R36 100k pull-down (off)"
+PB14,out,CAM_PWR_EN,"high = Q10 -> Q9 on: 12 V boost U11 feeds the analog camera","高 = Q10 -> Q9 导通：12 V 升压 U11 给模拟摄像头供电","R77 100k pull-down (off)"
+PC0,in,LINE_IDLE#,"low = U6 on = line voltage present = idle (R42 220k pull-up)","低 = U6 导通 = 线路有电压 = 空闲（R42 220k 上拉）",-
+PC1,analog,LOCAL_LOOP,"ADC2_IN11 local loop voltage / 11 (setup mode)","ADC2_IN11 本地环路电压 / 11（设置模式）",-
+PC2,in,PIR_OUT,"PIR output (also to WKUP via D20)","PIR 输出（同时经 D20 接 WKUP）",-
+PC3,in,RING,"high = ringing (U8 emitter), EXTI3","高 = 振铃（U8 发射极），EXTI3","R41 100k pull-down"
+PC4,in,SETUP_KEY,"high = SETUP key pressed, EXTI4","高 = 设置键按下，EXTI4","R32 100k pull-down"
+PC5,analog,VBAT_SENSE,"ADC2_IN15 battery / 2 (R33/R34 2.2M, C30 100n)","ADC2_IN15 电池电压 / 2（R33/R34 2.2M，C30 100n）",-
+PC13,out,LED,"status LED (1k, low current)","状态灯（1k，小电流）",-
+PC14,osc,LSE_IN,32.768 kHz crystal,32.768 kHz 晶振,-
+PC15,osc,LSE_OUT,32.768 kHz crystal,32.768 kHz 晶振,-
+PD10,out,K1_HOOK,"high = Q2 on = K1 off-hook","高 = Q2 导通 = K1 摘机","R37 100k pull-down"
+PD11,out,K2_SENSE,"high = Q3 on = K2 connects line sense","高 = Q3 导通 = K2 接通线路检测","R38 100k pull-down"
+PD12,out,K3_SETUP,"high = Q4 on = K3 moves the house phone to the device","高 = Q4 导通 = K3 把电话机切换到本设备","R39 100k pull-down"
+PD13,out,BOOST_EN,"high = Q8 on -> Q5 on = MT3608 24 V on","高 = Q8 导通 → Q5 导通 = MT3608 24 V 开","R35 100k pull-down on Q8 gate (off)"
+PE2,in,ARMED,"high = arm switch on (PIR rail powered)","高 = 布防开关打开（PIR 电源接通）","S2 / PIR rail"

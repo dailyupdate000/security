@@ -1,0 +1,48 @@
+{
+  "_note": "Pin numbers and footprints read from docs/datasheets (page = PDF page). Values marked 'common' are industry values the PDF does not give. / 引脚号和封装取自 docs/datasheets（页码 = PDF 页）。标 'common' 的数值 PDF 中没有给出，是行业常用值。",
+  "pins": {
+    "BAT54":   {"_src": "BAT54_datasheet.pdf p1, p5: SOT-23 style 8, 1 = anode, 2 = NC, 3 = cathode", "A": "1", "K": "3", "NC_PIN": "2"},
+    "AO3400A": {"_src": "AO3400A_datasheet.pdf p1: lead beside the dot = G, lone lead = D; numbers 1 G / 2 S / 3 D are common", "G": "1", "S": "2", "D": "3"},
+    "AO3401A": {"_src": "AO3401A_datasheet.pdf p1: as AO3400A", "G": "1", "S": "2", "D": "3"},
+    "MJE340":  {"_src": "MJE340_datasheet.pdf p1, p5: TO-225 style 1: 1 = emitter, 2 = collector, 3 = base", "E": "1", "C": "2", "B": "3"},
+    "PC817":   {"_src": "PC817_datasheet.pdf p2: 1 anode, 2 cathode, 3 emitter, 4 collector", "A": "1", "K": "2", "E": "3", "C": "4"},
+    "PC814":   {"_src": "PC814_datasheet.pdf p4: 1, 2 = LED pair (AC input), 3 emitter, 4 collector", "AC1": "1", "AC2": "2", "E": "3", "C": "4"},
+    "MB6S":    {"_src": "MB6S_datasheet.pdf p4: top view, notch left: top-left -, top-right +, bottom leads ~", "AC1": "AC1", "AC2": "AC2", "+": "+", "-": "-"},
+    "HK19F":   {"_src": "HK19F_relay_spec.pdf p7: columns 0 / 7.62 / 12.70 / 17.78 mm = coil / COM / NC / NO, one pole per row", "COIL1": "C1", "COIL2": "C2", "COM1": "COM1", "NC1": "NC1", "NO1": "NO1", "COM2": "COM2", "NC2": "NC2", "NO2": "NO2"},
+    "TY305P":  {"_src": "TY-305P_line_transformer.pdf p1: primary 600 ohm = pins 6-7, secondary 600 ohm = pins 2-3; 1, 4, 5, 8 are unused key pins", "P1": "7", "P2": "6", "S1": "2", "S2": "3", "K1": "1", "K4": "4", "K5": "5", "K8": "8"},
+    "HT7333":  {"_src": "HT73xx_LDO_datasheet.pdf p2, p8: SOT-89 1 = GND, 2 = VIN (tab), 3 = VOUT", "GND": "1", "VIN": "2", "VOUT": "3", "TAB": "TAB"},
+    "MCP6002": {"_src": "MCP6002_datasheet.pdf p11: SOIC-8 1 OUTA, 2 -INA, 3 +INA, 4 VSS, 5 +INB, 6 -INB, 7 OUTB, 8 VDD", "OUTA": "1", "-INA": "2", "+INA": "3", "VSS": "4", "+INB": "5", "-INB": "6", "OUTB": "7", "VDD": "8"},
+    "AM312":   {"_src": "AM312_PIR_datasheet.pdf p2: 1 VDD, 2 output, 3 VSS", "VDD": "1", "OUT": "2", "GND": "3"},
+    "STM32_LQFP100": {
+      "_src": "STM32F429_datasheet.pdf (DS9405) Table 10, LQFP100 column, p53-70; checked against Figure 11 p45",
+      "PE2": 1, "VBAT": 6, "PC13": 7, "PC14": 8, "PC15": 9, "PH0": 12, "PH1": 13, "NRST": 14,
+      "PC0": 15, "PC1": 16, "PC2": 17, "PC3": 18, "VSSA": 20, "VREF+": 21, "VDDA": 22,
+      "PA0": 23, "PA1": 24, "PA3": 26, "PA5": 30, "PA6": 31, "PC4": 33, "PC5": 34, "VCAP_1": 49,
+      "PB12": 51, "PB13": 52, "PB14": 53, "PD10": 57, "PD11": 58, "PD12": 59, "PD13": 60,
+      "PA9": 68, "PA13": 72, "VCAP_2": 73, "PA14": 76, "BOOT0": 94,
+      "VDD": [11, 19, 28, 50, 75, 100], "VSS": [10, 27, 74, 99]
+    }
+  },
+  "packages": {
+    "HK19F": {
+      "desc": "HK19F DPDT relay, top view. HK19F_relay_spec.pdf p7: body 20.2 x 10 mm, pin columns 7.62 / 5.08 / 5.08 mm, rows 7.62 mm. The drawing is taken as a bottom view (as on the HK4100F sheet) and mirrored. Drill 1.1 mm is common.",
+      "body": [-10.1, -5.0, 10.1, 5.0],
+      "pads": [["C1", 8.89, 3.81, 1.1, 1.9, true], ["C2", 8.89, -3.81, 1.1, 1.9],
+               ["COM1", 1.27, 3.81, 1.1, 1.9], ["NC1", -3.81, 3.81, 1.1, 1.9], ["NO1", -8.89, 3.81, 1.1, 1.9],
+               ["COM2", 1.27, -3.81, 1.1, 1.9], ["NC2", -3.81, -3.81, 1.1, 1.9], ["NO2", -8.89, -3.81, 1.1, 1.9]]
+    },
+    "TY305P": {
+      "desc": "Triad TY-305P 600:600, TY-305P_line_transformer.pdf p1: holes 0.062 in (1.57 mm), columns 1.00 in apart, winding pins 0.750 in apart, body 1.375 x 1.65 in. Unused key pins 1, 4, 5, 8 get 2.8 mm holes because their exact offset is unclear in the drawing.",
+      "body": [-17.5, -21.0, 17.5, 21.0],
+      "pads": [["7", -12.7, 9.525, 1.6, 2.6], ["6", -12.7, -9.525, 1.6, 2.6],
+               ["2", 12.7, 9.525, 1.6, 2.6, true], ["3", 12.7, -9.525, 1.6, 2.6],
+               ["8", -12.7, 15.875, 2.8, 3.6], ["5", -12.7, -15.875, 2.8, 3.6],
+               ["1", 12.7, 15.875, 2.8, 3.6], ["4", 12.7, -15.875, 2.8, 3.6]]
+    },
+    "PTC_TRF250": {
+      "desc": "Littelfuse TRF250-120, TRF250-120_PTC_spec.pdf p1: lead spacing 5.0 mm, body <= 6.5 x 4.6 mm, leads 0.64 mm",
+      "body": [-3.25, -2.3, 3.25, 2.3],
+      "pads": [["1", -2.5, 0, 0.9, 1.8], ["2", 2.5, 0, 0.9, 1.8]]
+    }
+  }
+}

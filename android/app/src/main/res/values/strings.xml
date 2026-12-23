@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">LineGuard</string>
+    <string name="ch_alert">Alarms (person detected)</string>
+    <string name="ch_status">Status (test, battery, fault)</string>
+    <string name="code_person">ALARM: person detected at home</string>
+    <string name="code_test">Test from the home device</string>
+    <string name="code_low_battery">Home device: battery low</string>
+    <string name="code_fault">Home device: fault (camera)</string>
+    <string name="code_unknown">Home device: unknown code %1$d</string>
+    <string name="text_first_call">The home device called once. If more calls follow within 2 minutes, this message will change to the right code. If someone at home was calling you, they can call again within 25 s: that call rings normally and this alarm is removed.</string>
+    <string name="text_calls">The home device called %1$d times (code %1$d).</string>
+    <string name="text_repeat">Repeat of the previous alert (the device sends each person alert twice).</string>
+    <string name="repeat_short">repeat</string>
+    <string name="rang_through">Call from home let through (called again within 25 s)</string>
+    <string name="home_label">Home landline number (the device calls from it)</string>
+    <string name="home_hint">e.g. 010 1234 5678</string>
+    <string name="save">Save number</string>
+    <string name="saved">Saved</string>
+    <string name="number_too_short">Enter at least 6 digits.</string>
+    <string name="no_other">No other incoming number seen yet.</string>
+    <string name="last_other">Last incoming number that was NOT the home number: %1$s</string>
+    <string name="use_other">Use that number as the home number</string>
+    <string name="role_button">1. Make LineGuard the call-screening app</string>
+    <string name="perms_button">2. Allow notifications and contacts</string>
+    <string name="demo_button">Show a sample alarm</string>
+    <string name="role_unavailable">This phone does not offer the call-screening role (needs Android 10 or newer).</string>
+    <string name="st_role_ok">✔ LineGuard screens incoming calls</string>
+    <string name="st_role_missing">✘ Not the call-screening app yet: press button 1</string>
+    <string name="st_notif_ok">✔ Notifications allowed</string>
+    <string name="st_notif_missing">✘ Notifications not allowed: press button 2</string>
+    <string name="st_contacts_ok">✔ Contacts allowed (home number may be in Contacts)</string>
+    <string name="st_contacts_missing">! Contacts not allowed: do NOT save the home number in Contacts</string>
+    <string name="st_home_ok">✔ Home number: %1$s</string>
+    <string name="st_home_missing">✘ Enter the home landline number below</string>
+    <string name="codes_help">Codes (number of calls in a row from home):\n1 = person detected (alarm sound)\n2 = test\n3 = battery low\n4 = device fault\nCalls from home are rejected silently: your phone does not ring and nothing is charged for a call that is never answered.\nTo call you from the house phone: call, and if it does not ring, call again within 25 s. The second call rings normally.</string>
+    <string name="history_label">History</string>
+    <string name="no_history">No events yet.</string>
+    <string name="clear_history">Clear history</string>
+</resources>

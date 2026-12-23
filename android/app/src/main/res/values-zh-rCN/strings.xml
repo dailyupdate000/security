@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">线卫 LineGuard</string>
+    <string name="ch_alert">报警（检测到有人）</string>
+    <string name="ch_status">状态（测试、电池、故障）</string>
+    <string name="code_person">报警：家中检测到有人</string>
+    <string name="code_test">来自家中设备的测试</string>
+    <string name="code_low_battery">家中设备：电量低</string>
+    <string name="code_fault">家中设备：故障（摄像头）</string>
+    <string name="code_unknown">家中设备：未知代码 %1$d</string>
+    <string name="text_first_call">家中设备来电一次。如果两分钟内还有来电，本消息会改为正确的代码。如果是家里有人在给你打电话，他们可以在 25 秒内再打一次：那次来电会正常响铃，本报警也会被撤销。</string>
+    <string name="text_calls">家中设备共来电 %1$d 次（代码 %1$d）。</string>
+    <string name="text_repeat">上一次报警的重复（设备会把每次人员报警发送两次）。</string>
+    <string name="repeat_short">重复</string>
+    <string name="rang_through">家里来电已放行（25 秒内再次拨打）</string>
+    <string name="home_label">家里座机号码（设备从这个号码打来）</string>
+    <string name="home_hint">例如 010 1234 5678</string>
+    <string name="save">保存号码</string>
+    <string name="saved">已保存</string>
+    <string name="number_too_short">请至少输入 6 位数字。</string>
+    <string name="no_other">还没有收到其他来电号码。</string>
+    <string name="last_other">最近一个不是家里号码的来电：%1$s</string>
+    <string name="use_other">把这个号码作为家里号码</string>
+    <string name="role_button">1. 把线卫设为来电筛选应用</string>
+    <string name="perms_button">2. 允许通知和通讯录</string>
+    <string name="demo_button">显示报警示例</string>
+    <string name="role_unavailable">这部手机不提供来电筛选功能（需要 Android 10 或更新版本）。</string>
+    <string name="st_role_ok">✔ 线卫正在筛选来电</string>
+    <string name="st_role_missing">✘ 还不是来电筛选应用：请按按钮 1</string>
+    <string name="st_notif_ok">✔ 已允许通知</string>
+    <string name="st_notif_missing">✘ 未允许通知：请按按钮 2</string>
+    <string name="st_contacts_ok">✔ 已允许读取通讯录（家里号码可以存在通讯录中）</string>
+    <string name="st_contacts_missing">! 未允许读取通讯录：不要把家里号码存入通讯录</string>
+    <string name="st_home_ok">✔ 家里号码：%1$s</string>
+    <string name="st_home_missing">✘ 请在下面输入家里座机号码</string>
+    <string name="codes_help">代码（家里连续来电的次数）：\n1 = 检测到有人（报警声）\n2 = 测试\n3 = 电量低\n4 = 设备故障\n来自家里的来电会被静默拒接：手机不响铃，未接通的电话不产生费用。\n用家里电话给你打电话：拨打后如果没有接通，25 秒内再拨一次，第二次来电会正常响铃。</string>
+    <string name="history_label">历史记录</string>
+    <string name="no_history">暂无事件。</string>
+    <string name="clear_history">清除历史记录</string>
+</resources>

@@ -1,0 +1,50 @@
+Attribution and licence notes for docs/standards
+================================================
+
+Android developer documentation (files android_*.html and android_*.txt)
+------------------------------------------------------------------------
+Source: Android Developers, https://developer.android.com (retrieved 2026-12-22 with curl, ?hl=en)
+  android_CallScreeningService.html                   /reference/android/telecom/CallScreeningService            (page "Last updated 2026-12-17 UTC")
+  android_CallScreeningService.CallResponse.Builder.html /reference/android/telecom/CallScreeningService.CallResponse.Builder (2026-12-17)
+  android_RoleManager.html                            /reference/android/app/role/RoleManager                    (2026-12-17)
+  android_Call.Details.html                           /reference/android/telecom/Call.Details                    (2026-12-17)
+  android_broadcast-exceptions.html                   /develop/background-work/background-tasks/broadcasts/broadcast-exceptions (2026-02-26)
+
+Portions of these pages are reproduced from work created and shared by the Android Open
+Source Project and used according to terms described in the Creative Commons 2.5
+Attribution License. Code samples are licensed under the Apache 2.0 License.
+(Site footer: "Content and code samples on this page are subject to the licenses
+described in the Content License." The Content License page, developer.android.com/license,
+states the Apache 2.0 / Creative Commons Attribution 2.5 terms.)
+Java and OpenJDK are trademarks or registered trademarks of Oracle and/or its affiliates.
+Android is a trademark of Google LLC.
+
+The .txt files are plain-text extracts of the article body of each .html file, made by a
+local script (HTML tags removed; no wording changed). The .html files are the raw server
+response; they reference online CSS/JS, so offline they display unstyled but complete.
+
+ITU-T documents (files ITU-T_*.pdf)
+-----------------------------------
+Copyright ITU. Downloaded from the free-access ITU-T Recommendations / Special
+Publications service at https://www.itu.int (rec/T-REC-Q.23, rec/T-REC-Q.24,
+rec/T-REC-E.180, pub/T-SP-E.180-2010). Kept as unmodified copies for personal offline
+reference only; do not redistribute. The ITU-T_*.txt files are machine text extracts
+(pypdf) for searching; the PDF is authoritative.
+
+ETSI documents (files ETSI_*.pdf)
+---------------------------------
+Copyright ETSI. Downloaded from https://www.etsi.org/deliver/etsi_es/203000_203099/
+(free download). Unmodified copies for personal offline reference only; ETSI permits
+download for own use, not redistribution. The ETSI_*.txt files are machine text
+extracts (pypdf); the PDF is authoritative.
+
+ITU-R document and the SMPTE standard included with it
+------------------------------------------------------
+ITU-R_BT.1700-0_2005_composite_video.pdf: Copyright ITU. Downloaded 2026-12-22 from the
+free ITU-R Recommendations service, https://www.itu.int/rec/R-REC-BT.1700 (file
+R-REC-BT.1700-0-200502-I!!ZPF-E.zip, which contains 1700-e.pdf and S170m-2004.pdf).
+SMPTE_170M-2004_NTSC_from_ITU-R_BT.1700.pdf: Copyright 2004 by the Society of Motion
+Picture and Television Engineers; it is the copy that ITU distributes inside the
+BT.1700 package (BT.1700 Part A defines NTSC by reference to SMPTE 170M-2004).
+Both are unmodified copies for personal offline reference only; do not redistribute.
+The .txt files are pypdf text extracts for searching; the PDF is authoritative.

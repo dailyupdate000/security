@@ -1,0 +1,5 @@
+LineGuard PCB generator report / 生成报告
+parts: 129, nets: 83, pads in nets: 350
+board: 170 x 120 mm, isolation line at x = 58 mm, clearance required 3.0 mm
+smallest line-to-low-voltage pad gap: 3.18 mm (('K3', 'NC1', 'LT') / ('K3', 'NO1', 'SETUP_T'))
+problems: 0

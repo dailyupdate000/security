@@ -1,0 +1,91 @@
+
+=====PAGE 1=====
+INTERNATIONAL  TELECOMMUNICATION  UNION
+)45/G134 1
+TELECOMMUNICATION
+STANDARDIZATION SECTOR
+OF  ITU
+’%.%2!,/G0/G02%#/--%.$!4)/.3/G0/G0/./G0/G04%,%0(/.%
+37)4#().’/G0/G0!.$/G0/G03)’.!,,).’
+).4%2.!4)/.!,/G0/G0!54/-!4)#/G0/G0!.$
+3%-)/G13!54/-!4)#/G0/G07/2+).’
+4%#(.)#!,/G0/G0&%!452%3/G0/G0/&/G0/G0053(/G13"544/.
+4%,%0(/.%/G0/G03%43
+)45/G134/G0/G0Recommendation/G0/G01
+(Extract from the "LUE/G0"OOK)
+=====PAGE 2=====
+NOTES
+1 ITU-T Recommendation Q.23 was published in Fascicle VI.1 of the Blue Book. This file is an extract from the
+Blue Book. While the presentation and layout of the text might be slightly different from the Blue Book version, the
+contents of the file are identical to the Blue Book version and copyright conditions remain unchanged (see below).
+2 In this Recommendation, the expression “Administration” is used for conciseness to indicate both a
+telecommunication administration and a recognized operating agency.
+  ITU  1988, 1993
+All rights reserved. No part of this publication may be reproduced or utilized in any form or by any means, electronic or
+mechanical, including photocopying and microfilm, without permission in writing from the ITU.
+=====PAGE 3=====
+Fascicle VI.1 - Rec. Q.23 1
+Recommendation Q.23
+Fascicle VI.1 - Rec. Q.23
+TECHNICAL FEATURES OF PUSH-BUTTON TELEPHONE SETS
+1 The introduction of push-buttons on telephone sets may have an effect on the operation of international
+circuits:
+a) owing to the greater dialling speed, the post-dialling may be longer, since national and international
+networks will only be gradually adapted to allow for this greater speed;
+b) when pressing the buttons after an international call has been set up, the signalling frequencies for push-
+button sets may cause interference to foreign signalling systems on the connection. However, the
+subscriber can be warned of the possible disadvantages of touching the buttons in conditions different
+from those prescribed.
+2 There can be no doubt that, owing to the high dialling speed which can be obtained with push-button sets,
+their use is bound to spread widely and rapidly and it is desirable for the signalling methods for such sets to be
+internationally standardized.
+One factor in favour of such standardization is the advantage it offers for countries which have to import their
+equipments from various other countries. This argument, admittedly, applies to any type of telephone equipment.
+Other advantages of standardization are:
+- the possibility of using the push-button of such sets for signalling directly from one subscriber to another
+subscriber via a national and/or international connection;
+- the standardized allocation of signalling frequencies for push-button sets facilitates the choice of
+signalling frequencies in the frequency band of a telephone circuit for any other use (data transmission,
+telephone signalling system, etc.) for which provision might have to be made. The risk of mutual
+interference among the signalling systems (see Recommendation Q.25) makes it necessary to have an
+orderly arrangement of the spectrum of frequencies used for signalling.
+3 The general use of push-button sets for purposes other than telephone dialling is envisaged by some
+Administrations. However, some Administrations observe that it would seem advisable to reserve such uses for a
+network of relatively limited extent; in their view the reliability of standards for data transmission should not make any
+demands on the push-button set system other than those required for the transmission of telephone numerical
+information to the local exchange, if the design of push-button sets is to remain within economical limits compatible
+with their widespread use.
+However, the CCITT considered, at Mar del Plata in 1968 that, even if the transmission of data from a push-
+button telephone set is at present to be envisaged in international traffic on a limited scale only, it would nonetheless be
+wise not to rule out the possibility of such transmission of data on a general scale.
+4 In choosing a signalling system for push-button sets, Administrations may be guided by conditions which
+vary considerably from one country to another. Economic considerations may, for instance, lead them to prefer a direct
+current system which might be less expensive than a voice-frequency system. The numerical dialling information
+would then be transmitted only as far as the telephone exchange to which the subscriber is connected. There are no
+tones that could affect the connection after its establishment. Data would not be transmitted from the push-button sets
+unless a suitable converter were used in the exchange.
+Standardization of a direct current system for signalling from push-button sets does not seem justified at the
+international level; it may depend on the conditions peculiar to the local networks of the country concerned.
+5 The signalling system for push-button sets recommended by the CCITT applies solely to voice-frequency
+signals.
+=====PAGE 4=====
+2 Fascicle VI.1 - Rec. Q.23
+A multifrequency code for such signalling is recommended in which the dialling signal is composed of two
+frequencies emitted simultaneously when a button is pressed. It is planned to have 10 decimal digits and 6 reserve
+signals, making 16 signals in all. The two frequencies composing each signal are taken from two mutually exclusive
+frequency groups of four frequencies each, a code known as the "2 (1/4) code".
+6 The low group frequencies of this 2 (1/4) code are:
+697, 770, 852, 941 Hz.
+The high group frequencies are:
+1209, 1336, 1477 and 1633 Hz.
+The allocation of frequencies to the various digits and symbols of a push-button set appears in Figure 1/Q.23.
+7 The frequency variation tolerances and the permissible intermodulation products are defined as follows:
+7.1 each transmitted frequency must be within ± 1.8% of the nominal frequency;
+7.2 the total distortion products (resulting from harmonics or intermodulation) must be at least 20 dB below the
+fundamental frequencies.
+8 The CCITT determined, at Mar del Plata in 1968, that it was not practicable to specify a standardization of
+the levels for the frequencies transmitted when a push-button is pressed, as these level conditions depend essentially on
+national transmission plans which are not the same in all countries.
+However, the sending level conditions must be such that on an international connection they do not exceed the
+values specified in Recommendation Q.16 (maximum permissible value for the absolute power level of a signalling
+pulse).

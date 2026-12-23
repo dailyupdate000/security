@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  LineGuard app manifest. No INTERNET permission: nothing ever leaves the phone.
+  LineGuard App 清单。没有 INTERNET 权限：任何数据都不会离开手机。
+  READ_CONTACTS: optional, so that the home number may also be saved in Contacts
+  (Android only screens calls from contacts when the app holds it).
+  READ_CONTACTS：可选，这样家里号码也可以存在通讯录中（只有 App 拥有此权限时，Android 才会筛查来自联系人的来电）。
+-->
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    android:versionCode="1"
+    android:versionName="1.0">
+
+    <uses-sdk android:minSdkVersion="29" android:targetSdkVersion="34" />
+
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+    <uses-permission android:name="android.permission.READ_CONTACTS" />
+
+    <application
+        android:label="@string/app_name"
+        android:icon="@drawable/ic_alert"
+        android:allowBackup="false">
+
+        <activity
+            android:name=".MainActivity"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+
+        <!-- Bound by the system before an incoming call rings.
+             来电响铃之前由系统绑定。 -->
+        <service
+            android:name=".HomeCallScreeningService"
+            android:permission="android.permission.BIND_SCREENING_SERVICE"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.telecom.CallScreeningService" />
+            </intent-filter>
+        </service>
+    </application>
+</manifest>

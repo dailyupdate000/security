@@ -1,0 +1,11 @@
+// Android Studio / Gradle build (needs the Android Gradle Plugin once, online).
+// For a build with no internet at all use build_offline.ps1 instead.
+// Android Studio / Gradle 构建（需要联网下载一次 Android Gradle 插件）。完全离线构建请用 build_offline.ps1。
+pluginManagement {
+    repositories { google(); mavenCentral(); gradlePluginPortal() }
+}
+dependencyResolutionManagement {
+    repositories { google(); mavenCentral() }
+}
+rootProject.name = "LineGuard"
+include ':app'
