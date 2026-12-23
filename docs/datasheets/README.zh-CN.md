@@ -14,8 +14,8 @@
 
 | 文件 | 页数 | 内容 | 发布方 / 文档编号 / 版本 | 来源 |
 |---|---|---|---|---|
-| STM32F429_datasheet.pdf | 240 | STM32F427xx/STM32F429xx 数据手册（引脚、复用功能、电气特性） | STMicroelectronics DS9405 Rev 14 | 制造商（st.com），复制自 battery-guardian 项目 |
-| RM0090_STM32F429_reference_manual.pdf | 1743（印刷页码 1/1741 …） | STM32F405/415/407/417/427/437/429/439 参考手册（寄存器） | STMicroelectronics RM0090 Rev 23 | 制造商（st.com），复制自 battery-guardian 项目 |
+| STM32F429_datasheet.pdf | 240 | STM32F427xx/STM32F429xx 数据手册（引脚、复用功能、电气特性） | STMicroelectronics DS9405 Rev 14 | **本仓库中不包含。** 请按文档编号从 st.com 下载 |
+| RM0090_STM32F429_reference_manual.pdf | 1743（印刷页码 1/1741 …） | STM32F405/415/407/417/427/437/429/439 参考手册（寄存器） | STMicroelectronics RM0090 Rev 23 | **本仓库中不包含。** 请按文档编号从 st.com 下载 |
 | Samsung_INR18650-35E_spec.pdf | 19 | 三星 18650 锂离子电芯，3500 mAh 级 | Samsung SDI，规格书 INR18650-35E Ver. 1.1（2015 年 7 月 9 日） | 镜像（orbtronic.com），复制自 battery-guardian 项目 |
 
 ## <a id="2-camera-and-motion-sensor"></a>2. 摄像头与运动传感器

@@ -14,8 +14,8 @@ Note: some files (DW01x, MCP6002) carry a PDF "owner password". They open normal
 
 | File | Pages | What it is | Publisher / doc number / revision | Source |
 |---|---|---|---|---|
-| STM32F429_datasheet.pdf | 240 | STM32F427xx/STM32F429xx datasheet (pins, alternate functions, electrical characteristics) | STMicroelectronics DS9405 Rev 14 | Manufacturer (st.com), copied from the battery-guardian project |
-| RM0090_STM32F429_reference_manual.pdf | 1743 (printed 1/1741 …) | STM32F405/415/407/417/427/437/429/439 reference manual (registers) | STMicroelectronics RM0090 Rev 23 | Manufacturer (st.com), copied from the battery-guardian project |
+| STM32F429_datasheet.pdf | 240 | STM32F427xx/STM32F429xx datasheet (pins, alternate functions, electrical characteristics) | STMicroelectronics DS9405 Rev 14 | **Not included in this repository.** Download it from st.com by its document number |
+| RM0090_STM32F429_reference_manual.pdf | 1743 (printed 1/1741 …) | STM32F405/415/407/417/427/437/429/439 reference manual (registers) | STMicroelectronics RM0090 Rev 23 | **Not included in this repository.** Download it from st.com by its document number |
 | Samsung_INR18650-35E_spec.pdf | 19 | Samsung 18650 Li-ion cell, 3500 mAh class | Samsung SDI, spec INR18650-35E Ver. 1.1 (9 July 2015) | Mirror (orbtronic.com), copied from the battery-guardian project |
 
 ## 2. Camera and motion sensor
