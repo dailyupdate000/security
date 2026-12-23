@@ -5,14 +5,17 @@
  * hal_f429.c —— STM32F429 电路板的 hal.h 实现，基于 ST 的 STM32F4 HAL 库
  * （firmware/third_party/stm32f4xx_hal_driver，v1.8.6）。HAL 源码就在项目中，因此仍可离线编译。
  *
- * Every peripheral goes through HAL_* calls and __HAL_* macros. Only three
- * things are not ST HAL, because the HAL has no function for them: the FPU
- * switch in SystemInit(), the DWT cycle counter for lg_delay_us(), and
- * switching the VREFINT path off again (ST's LL ADC driver, which ships with
- * the HAL).
- * 所有外设都通过 HAL_* 函数和 __HAL_* 宏访问。只有三处不是 ST HAL，因为 HAL 没有对应的函数：
- * SystemInit() 中打开 FPU、lg_delay_us() 用的 DWT 周期计数器、以及重新关闭 VREFINT 通路
- * （用随 HAL 一起提供的 ST LL ADC 驱动）。
+ * Every peripheral goes through HAL_* calls and __HAL_* macros, with these
+ * exceptions:
+ *  - the FPU switch in SystemInit() and the DWT cycle counter for
+ *    lg_delay_us() (CMSIS core; the HAL has no function for them);
+ *  - switching the VREFINT path off again, and the inside of the 8 kHz
+ *    audio interrupt (ST's LL ADC / LL DAC inline functions, which ship
+ *    with the HAL; see TIM6_DAC_IRQHandler for why).
+ * 所有外设都通过 HAL_* 函数和 __HAL_* 宏访问，例外如下：
+ *  - SystemInit() 中打开 FPU、lg_delay_us() 用的 DWT 周期计数器（CMSIS 内核；HAL 没有对应的函数）；
+ *  - 重新关闭 VREFINT 通路，以及 8 kHz 音频中断的内部（用随 HAL 一起提供的 ST LL ADC / LL DAC
+ *    内联函数；原因见 TIM6_DAC_IRQHandler）。
  *
  * Power plan (values: docs/datasheets/FACTS.md, DS9405):
  * 电源规划（数值见 docs/datasheets/FACTS.md，DS9405）：
@@ -25,6 +28,7 @@
  * 独立看门狗（约 32 s）在固件卡死时复位 MCU；复位会释放摘机继电器，因此线路绝不会一直被占用。
  */
 #include "stm32f4xx_hal.h"
+#include "stm32f4xx_ll_dac.h"
 #include "hal.h"
 #include "board.h"
 #include "lg_config.h"
@@ -508,23 +512,31 @@ static volatile int16_t  s_rb[RB];
 static volatile uint32_t s_wr, s_rd;
 static player_t *volatile s_pl;
 
-void TIM6_DAC_IRQHandler(void) { HAL_TIM_IRQHandler(&s_tim6); }
-
 /* 8 kHz (TIM6 update): read the last conversion, start the next, output
- * one DAC sample.
- * 8 kHz（TIM6 更新）：读取上次转换结果，启动下一次转换，输出一个 DAC 样本。 */
-void HAL_TIM_PeriodElapsedCallback(TIM_HandleTypeDef *htim)
+ * one DAC sample. This runs 8000 times a second at 16 MHz, so it does not
+ * go through HAL_TIM_IRQHandler / HAL_ADC_Start / HAL_DAC_SetValue (flag
+ * checks, locks, state updates). It uses ST's inline helpers instead: the
+ * __HAL_TIM macro and the LL ADC / LL DAC functions, each one register
+ * access. HAL functions set up and stop the peripherals
+ * (hal_audio_start / hal_audio_stop). The vector is shared with the DAC
+ * underrun interrupt, which is never enabled (no DAC DMA).
+ * 8 kHz（TIM6 更新）：读取上次转换结果，启动下一次转换，输出一个 DAC 样本。它在 16 MHz 下
+ * 每秒运行 8000 次，所以不经过 HAL_TIM_IRQHandler / HAL_ADC_Start / HAL_DAC_SetValue
+ * （标志检查、加锁、状态更新），而是用 ST 的内联辅助函数：__HAL_TIM 宏以及 LL ADC / LL DAC
+ * 函数，每个都只是一次寄存器访问。外设的设置和停止仍由 HAL 函数完成（hal_audio_start /
+ * hal_audio_stop）。该中断向量与 DAC 下溢中断共用，而下溢中断从不打开（不用 DAC DMA）。 */
+void TIM6_DAC_IRQHandler(void)
 {
-    if (htim->Instance != TIM6) return;
-    int16_t x = (int16_t)((int32_t)HAL_ADC_GetValue(&s_adc1) - 2048);
-    HAL_ADC_Start(&s_adc1);
+    __HAL_TIM_CLEAR_IT(&s_tim6, TIM_IT_UPDATE);
+    int16_t x = (int16_t)((int32_t)LL_ADC_REG_ReadConversionData12(ADC1) - 2048);
+    LL_ADC_REG_StartConversionSWStart(ADC1);
     s_rb[s_wr % RB] = x;
     s_wr++;
     int32_t y = 2048;
     if (s_pl) y += player_next(s_pl);
     if (y < 0) y = 0;
     if (y > 4095) y = 4095;
-    HAL_DAC_SetValue(&s_dac, DAC_CHANNEL_2, DAC_ALIGN_12B_R, (uint32_t)y);
+    LL_DAC_ConvertData12RightAligned(DAC, LL_DAC_CHANNEL_2, (uint32_t)y);
 }
 
 /* Timer clock: PCLK1, doubled when APB1 is divided (RM0090 clock tree).
