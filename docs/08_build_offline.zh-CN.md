@@ -10,6 +10,7 @@
 |---|---|
 | 全部源代码 | `firmware/`、`android/`、`tests/` |
 | ARM CMSIS 内核头文件、ST 的 STM32F4 器件头文件，以及 ST 为 Keil 提供的启动文件 | `firmware/third_party/cmsis` |
+| ST 的 STM32F4 HAL 库 v1.8.6（来自 github.com/STMicroelectronics/stm32f4xx-hal-driver，BSD-3-Clause）。只包含 `firmware/port/stm32f4/stm32f4xx_hal_conf.h` 中打开的 13 个模块 | `firmware/third_party/stm32f4xx_hal_driver` |
 | 26 份数据手册 / 参考手册（PDF），以及带页码的 `FACTS.md` | `docs/datasheets` |
 | ITU-T Q.23、Q.24、E.180 和 OB 955 附件；ETSI ES 203 021 第 1-3 部分；ITU-R BT.1700 和 SMPTE 170M（复合视频）（PDF） | `docs/standards` |
 | App 所用的 Android 参考页面（HTML + 文本） | `docs/standards/android_*` |
@@ -43,7 +44,7 @@ set LG_PYTHON=C:\path\to\python.exe        (a Python with ziglang)
 powershell -ExecutionPolicy Bypass -File tests\target\build_fw.ps1
 ```
 
-输出：`build\fw\lineguard_f429.elf/.hex/.bin` 以及一份大小报告（目前为 22.7 KB flash、99 KB RAM）。构建使用 `-Wall -Wextra -Werror`。
+输出：`build\fw\lineguard_f429.elf/.hex/.bin` 以及一份大小报告（目前为 36 KB flash（含 ST HAL）、139 KB RAM）。构建使用 `-Wall -Wextra -Werror`。
 
 可用以下任一工具烧录：
 
@@ -58,10 +59,12 @@ powershell -ExecutionPolicy Bypass -File tests\target\build_fw.ps1
 2. 新建 µVision 工程。器件：**STM32F429VITx**（或你所用的 F429 型号）。
 3. 添加文件：
    - `firmware/core`、`firmware/app` 和 `firmware/port/stm32f4` 中的所有 `.c` 文件，`startup_gcc.c` **除外**；
+   - `firmware/third_party/stm32f4xx_hal_driver/Src` 中的所有 `.c` 文件（ST HAL）；
    - `firmware/third_party/cmsis/Device/ST/STM32F4xx/Source/startup_stm32f429xx.s`。
+   不要让 Keil 的 “Manage Run-Time Environment” 再加入它自己的 HAL 或 `system_stm32f4xx.c`：项目中已经有了这两者（`SystemInit()`、`SystemCoreClock` 和时钟表都在 `hal_f429.c` 中）。
 4. C/C++ 选项：
-   - Define：`STM32F429xx`；
-   - Include paths：`firmware/core`、`firmware/hal`、`firmware/app`、`firmware/port/stm32f4`、`firmware/third_party/cmsis/Core/Include`、`firmware/third_party/cmsis/Device/ST/STM32F4xx/Include`；
+   - Define：`STM32F429xx,USE_HAL_DRIVER`；
+   - Include paths：`firmware/core`、`firmware/hal`、`firmware/app`、`firmware/port/stm32f4`、`firmware/third_party/cmsis/Core/Include`、`firmware/third_party/cmsis/Device/ST/STM32F4xx/Include`、`firmware/third_party/stm32f4xx_hal_driver/Inc`；
    - 语言：C11（或带 GNU 扩展的 C99）。
 5. Target 选项：
    - Floating Point Hardware：Single Precision。

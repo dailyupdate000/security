@@ -112,7 +112,8 @@ firmware/
   app/       app.c：一次唤醒从开始到休眠的全过程；main.c
   hal/       hal.h：与硬件之间唯一的接口
   port/stm32f4/  hal_f429.c（时钟、RTC、待机、ADC/DAC、继电器、Flash、
-                 用 ADC1 + DMA 采集视频）、启动代码、链接脚本
+                 用 ADC1 + DMA 采集视频），用 ST 的 HAL 库编写；
+                 stm32f4xx_hal_conf.h、启动代码、链接脚本
 ```
 
 `tests/host/fake_hal.c` 用一个模拟的住宅实现了 `hal.h`：一个能解码设备

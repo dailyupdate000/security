@@ -40,8 +40,9 @@ LineGuard 是一个基于 STM32F429 的小型设备。它接在家里的电话�
 |---|---|
 | `firmware/core` | 可移植逻辑，已在 PC 上测试：信号音和 DTMF 检测、拨号器、人形检测、按键命令、设置、报警策略 |
 | `firmware/app` | 每次唤醒要做的事（`app.c`）、`main.c` |
-| `firmware/port/stm32f4` | STM32F429 驱动（寄存器级）、视频采集（ADC1 + DMA）、启动代码、链接脚本 |
+| `firmware/port/stm32f4` | 基于 ST HAL 库的 STM32F429 驱动、视频采集（ADC1 + DMA）、HAL 配置、启动代码、链接脚本 |
 | `firmware/third_party/cmsis` | ARM CMSIS 和 ST 器件头文件（Apache-2.0 / BSD） |
+| `firmware/third_party/stm32f4xx_hal_driver` | ST 的 STM32F4 HAL 库 v1.8.6，只包含固件用到的模块（BSD-3-Clause） |
 | `tests/host` | PC 端测试，模拟了住宅、交换机、手机和模拟摄像头（PAL / NTSC 视频信号） |
 | `tests/target` | 用 zig 构建固件（无需 Keil） |
 | `android` | Android 应用（Java，不依赖任何库）和 `build_offline.ps1` |
@@ -67,7 +68,7 @@ LineGuard 是一个基于 STM32F429 的小型设备。它接在家里的电话�
 | 项目 | 状态 |
 |---|---|
 | PC 测试（中国/德国/美国/英国节奏的信号音、DTMF、拨号规则、PAL/NTSC 模拟视频解码、视觉、按键命令、设置、策略、14 个整屋场景） | **95 / 95 通过** |
-| STM32F429 固件构建（zig/clang，`-Wall -Wextra -Werror`） | **可以构建**：Flash 26 KB，RAM 139 KB（其中 66 KB 为视频缓冲区） |
+| STM32F429 固件构建（zig/clang，`-Wall -Wextra -Werror`） | **可以构建**：Flash 36 KB（含 ST HAL），RAM 139 KB（其中 66 KB 为视频缓冲区） |
 | Android 应用构建（离线脚本，JDK 17，build-tools 34）及其解码器测试 | **可以构建，15 / 15 通过** |
 | 固件在真实硬件上运行 | **尚未运行。** 从未烧录到电路板上 |
 | 硬件 | **尚未制作。** 各参数取自数据手册；见 [docs/10_unconfirmed.zh-CN.md](docs/10_unconfirmed.zh-CN.md) |

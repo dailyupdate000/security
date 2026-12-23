@@ -41,8 +41,9 @@ free; check this with your telephone company.
 |---|---|
 | `firmware/core` | Portable logic, tested on the PC: tone and DTMF detection, dialer, person detection, keypad, settings, alarm policy |
 | `firmware/app` | What happens on each wake-up (`app.c`), `main.c` |
-| `firmware/port/stm32f4` | STM32F429 drivers (register level), video capture (ADC1 + DMA), startup, linker script |
+| `firmware/port/stm32f4` | STM32F429 drivers built on ST's HAL library, video capture (ADC1 + DMA), HAL configuration, startup, linker script |
 | `firmware/third_party/cmsis` | ARM CMSIS and ST device headers (Apache-2.0 / BSD) |
+| `firmware/third_party/stm32f4xx_hal_driver` | ST's STM32F4 HAL library v1.8.6, only the modules the firmware uses (BSD-3-Clause) |
 | `tests/host` | PC tests with a simulated house, exchange, mobile phone and analog camera (PAL / NTSC video signal) |
 | `tests/target` | Firmware build with zig (no Keil needed) |
 | `android` | Android app (Java, no libraries) and `build_offline.ps1` |
@@ -68,7 +69,7 @@ free; check this with your telephone company.
 | Item | Status |
 |---|---|
 | PC tests (tones in CN/DE/US/UK cadences, DTMF, dialer rules, analog video decoding PAL/NTSC, vision, keypad, settings, policy, 14 whole-house scenarios) | **95 / 95 pass** |
-| Firmware build for STM32F429 (zig/clang, `-Wall -Wextra -Werror`) | **Builds**: 26 KB flash, 139 KB RAM (66 KB of it is the video buffer) |
+| Firmware build for STM32F429 (zig/clang, `-Wall -Wextra -Werror`) | **Builds**: 36 KB flash (with the ST HAL), 139 KB RAM (66 KB of it is the video buffer) |
 | Android app build (offline script, JDK 17, build-tools 34) and its decoder test | **Builds, 15 / 15 pass** |
 | Firmware on real hardware | **Not yet run.** Never flashed on a board |
 | Hardware | **Not yet built.** Values are from the datasheets; see [docs/10_unconfirmed.md](docs/10_unconfirmed.md) |

@@ -11,6 +11,7 @@ built, flashed and changed on a PC with no internet at all.
 |---|---|
 | All source code | `firmware/`, `android/`, `tests/` |
 | ARM CMSIS core headers and ST's STM32F4 device headers, plus ST's startup file for Keil | `firmware/third_party/cmsis` |
+| ST's STM32F4 HAL library v1.8.6 (from github.com/STMicroelectronics/stm32f4xx-hal-driver, BSD-3-Clause). Only the 13 modules switched on in `firmware/port/stm32f4/stm32f4xx_hal_conf.h` are included | `firmware/third_party/stm32f4xx_hal_driver` |
 | 26 datasheets / reference manuals (PDF) and `FACTS.md` with page numbers | `docs/datasheets` |
 | ITU-T Q.23, Q.24, E.180 and OB 955 annex; ETSI ES 203 021 parts 1-3; ITU-R BT.1700 and SMPTE 170M (composite video) (PDF) | `docs/standards` |
 | Android reference pages used by the app (HTML + text) | `docs/standards/android_*` |
@@ -47,7 +48,7 @@ powershell -ExecutionPolicy Bypass -File tests\target\build_fw.ps1
 ```
 
 Output: `build\fw\lineguard_f429.elf/.hex/.bin` and a size report (now
-26 KB flash, 139 KB RAM). The build uses `-Wall -Wextra -Werror`.
+36 KB flash including the ST HAL, 139 KB RAM). The build uses `-Wall -Wextra -Werror`.
 
 Flash it with any of:
 
@@ -64,12 +65,18 @@ Flash it with any of:
 3. Add the files:
    - every `.c` file in `firmware/core`, `firmware/app` and
      `firmware/port/stm32f4`, **except** `startup_gcc.c`;
+   - every `.c` file in `firmware/third_party/stm32f4xx_hal_driver/Src`
+     (the ST HAL);
    - `firmware/third_party/cmsis/Device/ST/STM32F4xx/Source/startup_stm32f429xx.s`.
+   Do not let Keil's "Manage Run-Time Environment" add its own HAL or
+   `system_stm32f4xx.c`: the project already has both (`SystemInit()`,
+   `SystemCoreClock` and the clock tables are in `hal_f429.c`).
 4. C/C++ options:
-   - Define: `STM32F429xx`;
+   - Define: `STM32F429xx,USE_HAL_DRIVER`;
    - Include paths: `firmware/core`, `firmware/hal`, `firmware/app`,
      `firmware/port/stm32f4`, `firmware/third_party/cmsis/Core/Include`,
-     `firmware/third_party/cmsis/Device/ST/STM32F4xx/Include`;
+     `firmware/third_party/cmsis/Device/ST/STM32F4xx/Include`,
+     `firmware/third_party/stm32f4xx_hal_driver/Inc`;
    - Language: C11 (or C99 with GNU extensions).
 5. Target options:
    - Floating Point Hardware: Single Precision.

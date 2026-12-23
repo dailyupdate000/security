@@ -17,15 +17,21 @@ $py = if ($env:LG_PYTHON) { $env:LG_PYTHON } else { 'python' }
 $out = Join-Path $root 'build\fw'
 New-Item -ItemType Directory -Force $out | Out-Null
 $cmsis = "$fw\third_party\cmsis"
+# ST's STM32F4 HAL library (only the modules switched on in
+# firmware\port\stm32f4\stm32f4xx_hal_conf.h). / ST 的 STM32F4 HAL 库（只包含
+# firmware\port\stm32f4\stm32f4xx_hal_conf.h 中打开的模块）。
+$haldrv = "$fw\third_party\stm32f4xx_hal_driver"
+$halsrc = @(Get-ChildItem "$haldrv\Src\*.c" | ForEach-Object { $_.FullName })
 $src = @("$fw\core\tones.c", "$fw\core\tonegen.c", "$fw\core\dialer.c", "$fw\core\vision.c",
          "$fw\core\keypad.c", "$fw\core\settings.c", "$fw\core\policy.c", "$fw\core\cvbs.c",
          "$fw\app\app.c", "$fw\app\main.c",
-         "$fw\port\stm32f4\hal_f429.c", "$fw\port\stm32f4\startup_gcc.c")
+         "$fw\port\stm32f4\hal_f429.c", "$fw\port\stm32f4\startup_gcc.c") + $halsrc
 $elf = Join-Path $out 'lineguard_f429.elf'
 $args = @('-m', 'ziglang', 'cc', '-target', 'thumb-freestanding-eabihf', '-mcpu=cortex_m4', '-mfpu=fpv4-sp-d16',
           '-mfloat-abi=hard', '-mthumb', '-std=c11', '-Os', '-ffreestanding', '-fno-builtin',
           '-ffunction-sections', '-fdata-sections', '-Wall', '-Wextra', '-Werror', '-Wno-unused-parameter',
-          '-DSTM32F429xx', "-I$cmsis\Core\Include", "-I$cmsis\Device\ST\STM32F4xx\Include",
+          '-DSTM32F429xx', '-DUSE_HAL_DRIVER', "-I$cmsis\Core\Include", "-I$cmsis\Device\ST\STM32F4xx\Include",
+          "-I$haldrv\Inc",
           "-I$fw\core", "-I$fw\hal", "-I$fw\app", "-I$fw\port\stm32f4",
           "-T$fw\port\stm32f4\stm32f429.ld", '-Wl,--gc-sections', '-o', $elf) + $src
 $ErrorActionPreference = 'Continue'

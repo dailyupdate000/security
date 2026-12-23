@@ -117,7 +117,8 @@ firmware/
   app/       app.c: one wake-up from start to sleep; main.c
   hal/       hal.h: the only interface to the hardware
   port/stm32f4/  hal_f429.c (clocks, RTC, Standby, ADC/DAC, relays, flash,
-                 video capture with ADC1 + DMA), startup, linker script
+                 video capture with ADC1 + DMA), written with ST's HAL
+                 library; stm32f4xx_hal_conf.h, startup, linker script
 ```
 
 `tests/host/fake_hal.c` implements `hal.h` with a simulated house: a
